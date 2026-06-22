@@ -1,0 +1,20 @@
+{
+    "object": "page",
+    "entry": [
+        {
+            "id": "123456789",
+            "time": 1458692752478,
+            "messaging": [
+                {
+                    "sender": {"id": "IGSID_456"},
+                    "recipient": {"id": "123456789"},
+                    "timestamp": 1458692752478,
+                    "message": {
+                        "mid": "mid.ig.123",
+                        "text": "Hi from Instagram!"
+                    }
+                }
+            ]
+        }
+    ]
+}

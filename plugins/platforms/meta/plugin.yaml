@@ -1,0 +1,71 @@
+name: meta-platform
+label: Meta (Messenger + Instagram)
+kind: platform
+version: 1.0.0
+description: >
+  Meta gateway adapter for Hermes Agent.
+  Connects to Facebook Messenger and Instagram DMs through Meta's Graph API.
+  Supports OAuth login, Page/Instagram asset discovery, webhook-based inbound
+  messages, and Graph API outbound replies. Single adapter handles both
+  Messenger and Instagram with structured chat_id isolation.
+author: Hermes Team
+requires_env:
+  - name: META_APP_ID
+    description: "Facebook App ID from developers.facebook.com"
+    prompt: "Meta App ID"
+    url: "https://developers.facebook.com/apps"
+    password: false
+  - name: META_APP_SECRET
+    description: "Facebook App Secret — used for X-Hub-Signature-256 HMAC validation"
+    prompt: "Meta App Secret"
+    url: "https://developers.facebook.com/apps"
+    password: true
+  - name: META_VERIFY_TOKEN
+    description: "Random string for webhook verification challenge (you choose this)"
+    prompt: "Webhook verify token (any random string)"
+    password: true
+optional_env:
+  - name: META_PAGE_ID
+    description: "Facebook Page ID to connect for Messenger (single-tenant MVP)"
+    prompt: "Facebook Page ID"
+    password: false
+  - name: META_PAGE_ACCESS_TOKEN
+    description: "Page Access Token from /me/accounts (single-tenant MVP)"
+    prompt: "Page Access Token"
+    password: true
+  - name: META_IG_BUSINESS_ACCOUNT_ID
+    description: "Instagram Business Account ID linked to the Page (optional)"
+    prompt: "Instagram Business Account ID (or empty)"
+    password: false
+  - name: META_TENANT_ID
+    description: "Tenant identifier for multi-tenant isolation (default: 'default')"
+    prompt: "Tenant ID (or 'default')"
+    password: false
+  - name: META_WEBHOOK_HOST
+    description: "Webhook listen host (default: 0.0.0.0)"
+    prompt: "Webhook host"
+    password: false
+  - name: META_WEBHOOK_PORT
+    description: "Webhook listen port (default: 8091)"
+    prompt: "Webhook port"
+    password: false
+  - name: META_WEBHOOK_PATH
+    description: "Webhook URL path (default: /meta/webhook)"
+    prompt: "Webhook path"
+    password: false
+  - name: META_API_VERSION
+    description: "Graph API version (default: v25.0)"
+    prompt: "Graph API version"
+    password: false
+  - name: META_ALLOWED_USERS
+    description: "Comma-separated sender IDs allowed to interact (empty = use allow_all)"
+    prompt: "Allowed sender IDs (comma-separated)"
+    password: false
+  - name: META_ALLOW_ALL_USERS
+    description: "Allow all senders to interact (dev only, default: true for MVP)"
+    prompt: "Allow all senders? (true/false)"
+    password: false
+  - name: META_HOME_CHANNEL
+    description: "Default chat ID for cron / notification delivery"
+    prompt: "Home channel (or empty)"
+    password: false
